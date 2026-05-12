@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Map;
 /**
  *
- * @author crstc
+ *  @author crstc 
  */
 public class Pokemon {
 
@@ -25,7 +25,7 @@ public class Pokemon {
     private Map<String, Integer> stats;
 
     public Pokemon(JSONObject json) {
-        this.nombre = json.getInt("name");
+        this.nombre = json.getString("name");
         this.id = json.getInt("id");
         this.altura = json.getInt("height");
         this.peso = json.getInt("weight");
@@ -38,7 +38,7 @@ public class Pokemon {
         JSONArray tiposArr = json.getJSONArray ("types");
         for (int i=0; i<tiposArr.length(); i++){
             String tipo = tiposArr.getJSONObject(i).getJSONObject("type").getString("name");
-            this.tipo.add(tipo);
+            this.tipos.add(tipo);
         }
         
         this.stats = new LinkedHashMap<>();
